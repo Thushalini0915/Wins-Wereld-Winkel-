@@ -31,6 +31,8 @@
   align-items: center;
   padding: 60px 50px;
   overflow: hidden;
+  border-top-left-radius: 24px;
+  border-bottom-left-radius: 24px;
 }
 
 .register-brand-overlay {
@@ -482,6 +484,12 @@
     padding: 50px 30px;
     min-height: 400px;
     align-items: flex-start;
+    border-radius: 24px 24px 0 0;
+  }
+
+  .register-form-side {
+    width: 100%;
+    box-sizing: border-box;
   }
 
   .floating-badge {
@@ -498,6 +506,8 @@
   
   .register-form-side {
     padding: 30px;
+    width: 100%;
+    box-sizing: border-box;
   }
 }
 
@@ -513,6 +523,7 @@
   
   .social-buttons {
     flex-direction: column;
+    width: 100%;
   }
   
   .terms-checkbox {

@@ -143,9 +143,7 @@ const OffersPage = () => {
       const isAvailable = isFoodAvailable(offer.startTime, offer.endTime);
       return (
         <div className={`availability-badge ${isAvailable ? 'available' : 'unavailable'}`}>
-          {isAvailable 
-            ? `Available ✅ | ${offer.displayTime}` 
-            : `Unavailable ❌ | Available again at ${offer.availableAgain}`}
+          {isAvailable ? 'Available ✅' : 'Unavailable ❌'}
         </div>
       );
     }
@@ -219,7 +217,6 @@ const OffersPage = () => {
                 <h3>{offer.title}</h3>
                 <p dangerouslySetInnerHTML={{ __html: offer.description.replace(offer.discount, `<strong>${offer.discount}</strong>`) }}></p>
                 {renderAvailability(offer)}
-                <div className="validity">Valid Till: {offer.validTill}</div>
                 <Link to={offer.type === 'food' ? `/food-corner` : `/products?category=${offer.categoryId}`} className="shop-now-btn">SHOP NOW</Link>
               </div>
             </div>

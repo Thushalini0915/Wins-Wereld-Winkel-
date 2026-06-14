@@ -91,6 +91,18 @@ const FoodCorner = () => {
     return matchCat && matchSearch;
   });
 
+  const handleEnquiry = (item) => {
+    const phoneNumber = '31612345678';
+    const categoryName = item.category || 'Food Corner';
+    const weight = item.weight || 'N/A';
+    const price = item.price ? `€${item.price.toFixed(2)}` : '€0.00'; 
+    
+    const message = `Hello 👋\n\nI would like to enquire about the following product:\n\n🛒 Product Name: ${item.name}\n📦 Category: ${categoryName}\n⚖️ Weight/Size: ${weight}\n💰 Price: ${price}\n\nPlease provide more details regarding availability and ordering.\n\nThank you.`;
+    
+    const encodedMessage = encodeURIComponent(message);
+    window.open(`https://wa.me/${phoneNumber}?text=${encodedMessage}`, '_blank');
+  };
+
   return (
     <div className="restaurant-page">
       {/* Premium Hero Banner */}
@@ -192,9 +204,10 @@ const FoodCorner = () => {
                     <button 
                       className={`order-btn ${!available ? 'disabled' : ''}`} 
                       disabled={!available}
+                      onClick={() => handleEnquiry(item)}
                     >
                       <FaWhatsapp className="btn-icon" /> 
-                      {available ? 'Order Now' : 'Closed'}
+                      {available ? 'Order Now' : 'Currently Unavailable'}
                     </button>
                   </div>
                 </div>

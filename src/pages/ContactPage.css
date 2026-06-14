@@ -19,6 +19,8 @@
   position: absolute;
   inset: 0;
   background: linear-gradient(to right, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.4) 100%);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
 }
 
 .contact-hero-content {
@@ -46,13 +48,14 @@
   font-weight: 800;
   margin-bottom: 10px;
   letter-spacing: -1px;
+  color: #3B8EA5;
 }
 
 .hero-subtitle {
   font-size: 1.2rem;
   font-weight: 500;
   margin-bottom: 30px;
-  color: #e2e8f0;
+  color: #F5EE9E;
 }
 
 .hero-features {

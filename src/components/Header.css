@@ -55,6 +55,10 @@
   padding-bottom: 5px;
 }
 
+.mobile-only-link {
+  display: none;
+}
+
 .nav-link:hover, .nav-link.active {
   color: var(--primary-green);
 }
@@ -100,6 +104,43 @@
   color: var(--white);
 }
 
+.search-form {
+  display: flex;
+  align-items: center;
+  background-color: var(--bg-light);
+  border-radius: 20px;
+  padding: 0 10px;
+  animation: fadeInRight 0.3s ease;
+}
+
+@keyframes fadeInRight {
+  from { opacity: 0; transform: translateX(10px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.search-input {
+  border: none;
+  background: transparent;
+  padding: 8px 10px;
+  font-size: 0.95rem;
+  outline: none;
+  width: 200px;
+  color: var(--dark-blue);
+}
+
+.close-btn {
+  background: transparent;
+  color: #64748b;
+  width: 30px;
+  height: 30px;
+  font-size: 1.1rem;
+}
+
+.close-btn:hover {
+  background: transparent;
+  color: #ef4444;
+}
+
 .auth-buttons {
   display: flex;
   align-items: center;
@@ -128,13 +169,66 @@
   color: var(--white);
 }
 
+.mobile-menu-btn {
+  display: none;
+  background: transparent;
+  border: none;
+  font-size: 1.8rem;
+  color: var(--dark-blue);
+  cursor: pointer;
+  margin-left: 10px;
+}
+
 @media (max-width: 1024px) {
+  .navigation {
+    position: fixed;
+    top: 90px;
+    left: 0;
+    width: 100%;
+    height: calc(100vh - 90px);
+    background-color: var(--white);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding-top: 40px;
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+    z-index: 999;
+    box-shadow: inset 0 5px 10px rgba(0,0,0,0.05);
+  }
+
+  .navigation.mobile-open {
+    transform: translateX(0);
+  }
+
   .nav-list {
-    gap: 15px;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+  }
+
+  .nav-link {
+    font-size: 1.2rem;
+  }
+
+  .mobile-menu-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
 }
 
 @media (max-width: 768px) {
-  .navigation { display: none; /* In real app, add hamburger menu */ }
+  .logo { height: 55px; }
+}
+
+@media (max-width: 576px) {
+  .auth-buttons {
+    display: none; /* Hide auth buttons on very small screens to fit search and menu */
+  }
+  .mobile-only-link {
+    display: block;
+  }
   .logo { height: 45px; }
 }

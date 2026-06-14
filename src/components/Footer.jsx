@@ -1,5 +1,5 @@
 import React from 'react';
-import { useLocation } from 'react-router-dom';
+import { useLocation, Link } from 'react-router-dom';
 import { FaFacebook, FaInstagram, FaWhatsapp, FaLinkedinIn } from 'react-icons/fa';
 import './Footer.css';
 
@@ -26,6 +26,7 @@ const Footer = () => {
               <a href="#products">Products</a>
               <a href="#food-corner">Food Corner</a>
               <a href="#offers">Offers</a>
+              <Link to="/terms">Terms & Conditions</Link>
             </div>
           </div>
 
@@ -55,6 +56,9 @@ const Footer = () => {
 
         {/* Bottom Section */}
         <div className="footer-main-bottom">
+          <div className="footer-legal-links" style={{ marginBottom: '15px' }}>
+            <Link to="/terms" style={{ color: '#cbd5e1', textDecoration: 'none', margin: '0 15px', fontSize: '0.9rem' }}>Terms & Conditions</Link>
+          </div>
           &copy; 2026 Ins Wereld Winkel. All Rights Reserved.
         </div>
       </div>

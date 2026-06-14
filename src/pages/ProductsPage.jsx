@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useMemo } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { 
   FaWhatsapp, FaThLarge, FaShoppingCart, FaPepperHot, 
   FaLeaf, FaAppleAlt, FaCheese, FaBreadSlice, FaSnowflake
@@ -32,34 +32,16 @@ const categoriesData = [
     bannerImage: 'https://images.unsplash.com/photo-1566385101042-1a0aa0c1268c?auto=format&fit=crop&q=80&w=1600'
   },
   { 
-    id: 'fruits', 
-    name: 'Fruits', 
-    icon: <FaAppleAlt />, 
-    bannerImage: 'https://images.unsplash.com/photo-1610832958506-aa56368176cf?auto=format&fit=crop&q=80&w=1600'
-  },
-  { 
-    id: 'dairy', 
-    name: 'Dairy Products', 
-    icon: <FaCheese />, 
-    bannerImage: 'https://images.unsplash.com/photo-1628088062854-d1870b4553da?auto=format&fit=crop&q=80&w=1600'
-  },
-  { 
-    id: 'bakery', 
-    name: 'Bakery Items', 
-    icon: <FaBreadSlice />, 
-    bannerImage: 'https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&q=80&w=1600'
-  },
-  { 
-    id: 'frozen', 
-    name: 'Frozen Foods', 
-    icon: <FaSnowflake />, 
-    bannerImage: 'https://images.unsplash.com/photo-1588964895597-cfccd6e2a09c?auto=format&fit=crop&q=80&w=1600'
-  },
-  { 
     id: 'sweets', 
     name: 'Sweets', 
     icon: <FaAppleAlt />, 
     bannerImage: 'https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&q=80&w=1600'
+  },
+  { 
+    id: 'frozen', 
+    name: 'Frozen / Deep Freeze Items', 
+    icon: <FaSnowflake />, 
+    bannerImage: 'https://images.unsplash.com/photo-1588964895597-cfccd6e2a09c?auto=format&fit=crop&q=80&w=1600'
   },
 ];
 
@@ -96,24 +78,24 @@ const mockProducts = [
   { id: 16, categoryId: 'vegetables', name: 'Cabbage', weight: '1PC', image: '/images/fresh_onions.png', stock: 10 },
   { id: 17, categoryId: 'vegetables', name: 'Green Beans', weight: '500G', image: '/images/fresh_potatoes.png', stock: 5 },
 
-  // Fruits
-  { id: 18, categoryId: 'fruits', name: 'Red Apples', weight: '1KG', image: '/images/apples_fruits.png', stock: 40 },
-  { id: 19, categoryId: 'fruits', name: 'Bananas', weight: '1KG', image: '/images/apples_fruits.png', stock: 0 },
-  { id: 20, categoryId: 'fruits', name: 'Oranges', weight: '1KG', image: '/images/apples_fruits.png', stock: 25 },
-  { id: 21, categoryId: 'fruits', name: 'Fresh Mangoes', weight: '1KG', image: '/images/apples_fruits.png', stock: 15 },
-  { id: 22, categoryId: 'fruits', name: 'Papaya', weight: '1PC', image: '/images/apples_fruits.png', stock: 8 },
+  // Fruits (Mapped to grocery)
+  { id: 18, categoryId: 'grocery', name: 'Red Apples', weight: '1KG', image: '/images/apples_fruits.png', stock: 40 },
+  { id: 19, categoryId: 'grocery', name: 'Bananas', weight: '1KG', image: '/images/apples_fruits.png', stock: 0 },
+  { id: 20, categoryId: 'grocery', name: 'Oranges', weight: '1KG', image: '/images/apples_fruits.png', stock: 25 },
+  { id: 21, categoryId: 'grocery', name: 'Fresh Mangoes', weight: '1KG', image: '/images/apples_fruits.png', stock: 15 },
+  { id: 22, categoryId: 'grocery', name: 'Papaya', weight: '1PC', image: '/images/apples_fruits.png', stock: 8 },
   
-  // Dairy
-  { id: 23, categoryId: 'dairy', name: 'Fresh Milk', weight: '1L', image: '/images/fresh_milk.png', stock: 50 },
-  { id: 24, categoryId: 'dairy', name: 'Cheddar Cheese', weight: '200G', image: '/images/fresh_milk.png', stock: 10 },
-  { id: 25, categoryId: 'dairy', name: 'Butter', weight: '250G', image: '/images/fresh_milk.png', stock: 0 },
-  { id: 26, categoryId: 'dairy', name: 'Natural Yogurt', weight: '500G', image: '/images/natural_yogurt.png', stock: 20 },
+  // Dairy (Mapped to grocery)
+  { id: 23, categoryId: 'grocery', name: 'Fresh Milk', weight: '1L', image: '/images/fresh_milk.png', stock: 50 },
+  { id: 24, categoryId: 'grocery', name: 'Cheddar Cheese', weight: '200G', image: '/images/fresh_milk.png', stock: 10 },
+  { id: 25, categoryId: 'grocery', name: 'Butter', weight: '250G', image: '/images/fresh_milk.png', stock: 0 },
+  { id: 26, categoryId: 'grocery', name: 'Natural Yogurt', weight: '500G', image: '/images/natural_yogurt.png', stock: 20 },
 
-  // Bakery
-  { id: 27, categoryId: 'bakery', name: 'Brown Bread', weight: '1PC', image: '/images/brown_bread.png', stock: 15 },
-  { id: 28, categoryId: 'bakery', name: 'White Bread', weight: '1PC', image: '/images/brown_bread.png', stock: 0 },
-  { id: 29, categoryId: 'bakery', name: 'Burger Buns', weight: '4PCS', image: '/images/brown_bread.png', stock: 25 },
-  { id: 30, categoryId: 'bakery', name: 'Chocolate Cake', weight: '500G', image: '/images/brown_bread.png', stock: 5 },
+  // Bakery (Mapped to grocery)
+  { id: 27, categoryId: 'grocery', name: 'Brown Bread', weight: '1PC', image: '/images/brown_bread.png', stock: 15 },
+  { id: 28, categoryId: 'grocery', name: 'White Bread', weight: '1PC', image: '/images/brown_bread.png', stock: 0 },
+  { id: 29, categoryId: 'grocery', name: 'Burger Buns', weight: '4PCS', image: '/images/brown_bread.png', stock: 25 },
+  { id: 30, categoryId: 'grocery', name: 'Chocolate Cake', weight: '500G', image: '/images/brown_bread.png', stock: 5 },
   
   // Frozen
   { id: 31, categoryId: 'frozen', name: 'Fresh Seer Fish', weight: '1KG', image: '/images/fresh_potatoes.png', stock: 10 },
@@ -128,11 +110,13 @@ const mockProducts = [
 
 const ProductsPage = () => {
   const location = useLocation();
+  const navigate = useNavigate();
   const searchParams = new URLSearchParams(location.search);
   const categoryParam = searchParams.get('category') || 'all';
 
   const [activeCategoryId, setActiveCategoryId] = useState(categoryParam);
   const [currentPage, setCurrentPage] = useState(1);
+  const [sortType, setSortType] = useState('default');
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -147,15 +131,32 @@ const ProductsPage = () => {
 
   const activeCategory = categoriesData.find(c => c.id === activeCategoryId);
 
+  const searchQuery = searchParams.get('search') || '';
+
   // Filter Logic Only
   const filteredProducts = useMemo(() => {
-    if (activeCategoryId === 'all') return mockProducts;
-    return mockProducts.filter(p => p.categoryId === activeCategoryId);
-  }, [activeCategoryId]);
+    let products = [...mockProducts];
+    if (activeCategoryId !== 'all') {
+      products = products.filter(p => p.categoryId === activeCategoryId);
+    }
+    if (searchQuery) {
+      const lowerQuery = searchQuery.toLowerCase();
+      products = products.filter(p => p.name.toLowerCase().includes(lowerQuery));
+    }
+    
+    if (sortType === 'name-asc') {
+      products.sort((a, b) => a.name.localeCompare(b.name));
+    } else if (sortType === 'name-desc') {
+      products.sort((a, b) => b.name.localeCompare(a.name));
+    }
+    
+    return products;
+  }, [activeCategoryId, searchQuery, sortType]);
 
   const handleCategoryClick = (id) => {
     setActiveCategoryId(id);
     setCurrentPage(1);
+    navigate(id === 'all' ? '/products' : `/products?category=${id}`);
   };
 
   // Pagination Logic
@@ -168,9 +169,16 @@ const ProductsPage = () => {
     window.scrollTo({ top: 300, behavior: 'smooth' });
   };
 
-  const handleEnquiry = (productName) => {
-    const phoneNumber = '1234567890'; // Store's WhatsApp number
-    const message = `Hello, I would like to know more about this product.\n\nProduct Name: ${productName}\n\nIs this product currently available?\nCould you please provide more details regarding price, stock availability, and delivery options?\n\nThank you.`;
+  const handleEnquiry = (product) => {
+    const phoneNumber = '31612345678';
+    
+    const categoryObj = categoriesData.find(c => c.id === product.categoryId);
+    const categoryName = categoryObj ? categoryObj.name : 'Unknown Category';
+    const weight = product.weight || 'N/A';
+    const price = product.price || '€12.99'; // Note: update this if products get real prices
+    
+    const message = `Hello 👋\n\nI would like to enquire about the following product:\n\n🛒 Product Name: ${product.name}\n📦 Category: ${categoryName}\n⚖️ Weight/Size: ${weight}\n💰 Price: ${price}\n\nPlease provide more details regarding availability and ordering.\n\nThank you.`;
+    
     const encodedMessage = encodeURIComponent(message);
     window.open(`https://wa.me/${phoneNumber}?text=${encodedMessage}`, '_blank');
   };
@@ -235,6 +243,14 @@ const ProductsPage = () => {
               <div className="results-count">
                 Showing {filteredProducts.length === 0 ? 0 : (currentPage - 1) * itemsPerPage + 1}-{Math.min(currentPage * itemsPerPage, filteredProducts.length)} of {filteredProducts.length} products
               </div>
+              <div className="sort-control">
+                <label htmlFor="sort">Sort by:</label>
+                <select id="sort" value={sortType} onChange={(e) => setSortType(e.target.value)}>
+                  <option value="default">Featured</option>
+                  <option value="name-asc">Name (A-Z)</option>
+                  <option value="name-desc">Name (Z-A)</option>
+                </select>
+              </div>
             </div>
 
             {/* Product Grid */}
@@ -262,9 +278,9 @@ const ProductsPage = () => {
                         aria-label="Enquire about product"
                         disabled={product.stock === 0}
                         title={product.stock === 0 ? "Enquiry is unavailable because this product is currently out of stock." : "Enquire via WhatsApp"}
-                        onClick={() => handleEnquiry(product.name)}
+                        onClick={() => handleEnquiry(product)}
                       >
-                        <FaWhatsapp className="whatsapp-icon" /> Enquiry
+                        <FaWhatsapp className="whatsapp-icon" /> {product.stock > 0 ? 'Enquiry' : 'Currently Unavailable'}
                       </button>
                     </div>
                   </div>
@@ -273,7 +289,14 @@ const ProductsPage = () => {
             ) : (
               <div className="no-products-found">
                 <h3>No products found!</h3>
-                <p>Try adjusting your category.</p>
+                <p>We couldn't find any products matching your search.</p>
+                <button 
+                  className="auth-nav-btn" 
+                  style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', marginTop: '15px' }}
+                  onClick={() => window.open(`https://wa.me/1234567890?text=${encodeURIComponent(searchQuery ? `Hello, I searched for "${searchQuery}" on your website but couldn't find it. Can you help me order it?` : 'Hello, I am looking for a product that is not listed on your website. Can you help me?')}`, '_blank')}
+                >
+                  <FaWhatsapp /> Request Product
+                </button>
               </div>
             )}
 

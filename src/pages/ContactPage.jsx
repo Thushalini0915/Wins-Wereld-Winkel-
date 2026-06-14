@@ -1,9 +1,28 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { FiPhone, FiMail, FiMapPin, FiClock, FiUser, FiTag, FiSend, FiLock, FiHeadphones, FiCheckCircle } from 'react-icons/fi';
 import { FaFacebook, FaInstagram, FaWhatsapp, FaLinkedin } from 'react-icons/fa';
 import './ContactPage.css';
 
 const ContactPage = () => {
+  const [formData, setFormData] = useState({
+    name: '',
+    email: '',
+    phone: '',
+    subject: '',
+    message: ''
+  });
+
+  const handleChange = (e) => {
+    setFormData({ ...formData, [e.target.name]: e.target.value });
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    const phoneNumber = '31612345678';
+    const text = `Hello 👋\n\nYou have a new message from the Contact Us form:\n\n👤 Name: ${formData.name}\n📧 Email: ${formData.email}\n📱 Phone: ${formData.phone || 'N/A'}\n📝 Subject: ${formData.subject}\n\n💬 Message:\n${formData.message}`;
+    const encodedMessage = encodeURIComponent(text);
+    window.open(`https://wa.me/${phoneNumber}?text=${encodedMessage}`, '_blank');
+  };
   return (
     <div className="contact-page">
       {/* Hero Section */}
@@ -41,12 +60,12 @@ const ContactPage = () => {
               </div>
             </div>
 
-            <form className="contact-form" onSubmit={(e) => e.preventDefault()}>
+            <form className="contact-form" onSubmit={handleSubmit}>
               <div className="form-group">
                 <label>Full Name <span className="required">*</span></label>
                 <div className="input-wrapper">
                   <FiUser className="input-icon" />
-                  <input type="text" placeholder="Enter your full name" required />
+                  <input type="text" name="name" value={formData.name} onChange={handleChange} placeholder="Enter your full name" required />
                 </div>
               </div>
 
@@ -54,7 +73,7 @@ const ContactPage = () => {
                 <label>Email Address <span className="required">*</span></label>
                 <div className="input-wrapper">
                   <FiMail className="input-icon" />
-                  <input type="email" placeholder="Enter your email address" required />
+                  <input type="email" name="email" value={formData.email} onChange={handleChange} placeholder="Enter your email address" required />
                 </div>
               </div>
 
@@ -62,7 +81,7 @@ const ContactPage = () => {
                 <label>Phone Number</label>
                 <div className="input-wrapper">
                   <FiPhone className="input-icon" />
-                  <input type="tel" placeholder="Enter your phone number" />
+                  <input type="tel" name="phone" value={formData.phone} onChange={handleChange} placeholder="Enter your phone number" />
                 </div>
               </div>
 
@@ -70,13 +89,13 @@ const ContactPage = () => {
                 <label>Subject <span className="required">*</span></label>
                 <div className="input-wrapper">
                   <FiTag className="input-icon" />
-                  <input type="text" placeholder="Enter the subject" required />
+                  <input type="text" name="subject" value={formData.subject} onChange={handleChange} placeholder="Enter the subject" required />
                 </div>
               </div>
 
               <div className="form-group">
                 <label>Message <span className="required">*</span></label>
-                <textarea placeholder="Write your message here..." rows="5" required></textarea>
+                <textarea name="message" value={formData.message} onChange={handleChange} placeholder="Write your message here..." rows="5" required></textarea>
               </div>
 
               <button type="submit" className="send-btn">

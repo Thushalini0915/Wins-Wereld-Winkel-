@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
-import { FiHome, FiTarget, FiEye, FiHeart, FiAward, FiTag, FiHeadphones } from 'react-icons/fi';
-import { FaLeaf } from 'react-icons/fa';
+import { Link } from 'react-router-dom';
+import { FiHome, FiTarget, FiEye, FiHeart, FiAward, FiTag, FiHeadphones, FiArrowRight, FiSmile, FiShoppingBag, FiLayers, FiThumbsUp } from 'react-icons/fi';
+import { FaLeaf, FaTruck, FaRegHandshake } from 'react-icons/fa';
 import './AboutPage.css';
 
 const AboutPage = () => {
@@ -10,96 +11,113 @@ const AboutPage = () => {
 
   return (
     <div className="about-page">
-      <div className="about-hero-section">
-        
-        {/* Left Content */}
-        <div className="about-left-content">
-          <div className="breadcrumb-pill">
-            <FiHome className="home-icon" /> <span className="breadcrumb-text">Home <span className="arrow">&gt;</span> About Us</span>
+      
+      {/* HERO SECTION */}
+      <section className="about-hero container">
+        <div className="about-hero-content">
+          <div className="breadcrumb-badge">
+            <FiHome /> Home <span className="arrow">&gt;</span> About Us
           </div>
-
-          <h4 className="welcome-text">Welcome to Wins Wereld Winkel</h4>
-          <h1 className="main-title">
-            Your Trusted<br />
-            <span className="text-green">Supermarket</span>
+          <div className="premium-label">ABOUT INS WERELD WINKEL</div>
+          <h1 className="about-title">
+            YOUR TRUSTED<br />
+            <span className="text-gradient">SUPERMARKET PARTNER</span>
           </h1>
-          <p className="main-description">
-            We are committed to providing high-quality products, fresh groceries, and excellent customer service to our community.
+          <p className="about-desc">
+            Delivering fresh groceries, premium products and exceptional customer service to families across the community.
           </p>
-
-          <div className="about-list">
-            <div className="list-item">
-              <div className="list-icon-wrapper">
-                <FiTarget />
-              </div>
-              <div className="list-text">
-                <h3>Our Mission</h3>
-                <p>To provide quality products at affordable prices and exceed customer expectations every day.</p>
-              </div>
-            </div>
-
-            <div className="list-item">
-              <div className="list-icon-wrapper">
-                <FiEye />
-              </div>
-              <div className="list-text">
-                <h3>Our Vision</h3>
-                <p>To be the most trusted supermarket by delivering freshness, variety and value to our customers.</p>
-              </div>
-            </div>
-
-            <div className="list-item">
-              <div className="list-icon-wrapper">
-                <FiHeart />
-              </div>
-              <div className="list-text">
-                <h3>Our Promise</h3>
-                <p>We promise to always put our customers first and deliver the best shopping experience.</p>
-              </div>
-            </div>
+          <div className="about-actions">
+            <Link to="/products" className="btn-primary">Explore Products <FiArrowRight /></Link>
+            <Link to="/contact" className="btn-secondary">Contact Us</Link>
           </div>
         </div>
 
-        {/* Right Image */}
-        <div className="about-right-image">
-          <img src="/images/premium_supermarket_hero.png" alt="Premium Supermarket Interior" />
-          
-          <div className="freshness-banner">
-            <FaLeaf className="banner-icon" />
-            <span>FRESHNESS</span>
-            <span className="yellow-text">YOU CAN</span>
-            <span className="yellow-text">TRUST</span>
-            <div className="banner-line"></div>
+        <div className="about-hero-image-wrapper">
+          <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&q=80&w=1200" alt="Supermarket Interior" className="about-main-img" />
+          <div className="floating-badge top-badge">
+            <span className="star-icon">⭐</span> Trusted Since 2020
+          </div>
+          <div className="floating-card bottom-card">
+            <div className="icon-wrap"><FiSmile /></div>
+            <div className="text-wrap">
+              <strong>10,000+</strong>
+              <span>Happy Customers</span>
+            </div>
           </div>
         </div>
+      </section>
 
-      </div>
+      {/* MISSION, VISION, PROMISE SECTION */}
+      <section className="mvp-section container">
+        <div className="glass-card">
+          <div className="card-icon mission-icon"><FiTarget /></div>
+          <h3>Our Mission</h3>
+          <p>To provide quality products at affordable prices.</p>
+        </div>
+        <div className="glass-card">
+          <div className="card-icon vision-icon"><FiEye /></div>
+          <h3>Our Vision</h3>
+          <p>To become the most trusted supermarket.</p>
+        </div>
+        <div className="glass-card">
+          <div className="card-icon promise-icon"><FiHeart /></div>
+          <h3>Our Promise</h3>
+          <p>Fresh products and excellent customer service.</p>
+        </div>
+      </section>
 
-      {/* Overlapping Feature Bar */}
-      <div className="container about-features-container">
-        <div className="features-overlap-card">
-          <div className="feature-item">
-            <div className="feature-icon-circle"><FiAward /></div>
-            <h3>Quality Products</h3>
-            <p>Best Quality Assured</p>
+      {/* STATISTICS SECTION */}
+      <section className="stats-section">
+        <div className="container stats-grid">
+          <div className="stat-box">
+            <h2>10K+</h2>
+            <p>Happy Customers</p>
           </div>
-          <div className="feature-item">
-            <div className="feature-icon-circle"><FaLeaf /></div>
-            <h3>Fresh & Healthy</h3>
-            <p>Freshness You Can Trust</p>
+          <div className="stat-box">
+            <h2>500+</h2>
+            <p>Products</p>
           </div>
-          <div className="feature-item">
-            <div className="feature-icon-circle"><FiTag /></div>
-            <h3>Best Offers</h3>
-            <p>Save More Every Day</p>
+          <div className="stat-box">
+            <h2>50+</h2>
+            <p>Categories</p>
           </div>
-          <div className="feature-item">
-            <div className="feature-icon-circle"><FiHeadphones /></div>
+          <div className="stat-box">
+            <h2>99%</h2>
+            <p>Customer Satisfaction</p>
+          </div>
+        </div>
+      </section>
+
+      {/* WHY CHOOSE US SECTION */}
+      <section className="features-section container">
+        <div className="section-header">
+          <span className="subtitle">WHY CHOOSE US</span>
+          <h2>Experience the Best Quality</h2>
+        </div>
+        
+        <div className="features-grid">
+          <div className="feature-block">
+            <div className="icon-container"><FaLeaf /></div>
+            <h3>Fresh Products</h3>
+            <p>We source the freshest produce and groceries daily to ensure highest quality.</p>
+          </div>
+          <div className="feature-block">
+            <div className="icon-container"><FiTag /></div>
+            <h3>Best Prices</h3>
+            <p>Competitive pricing and regular offers to give you the best value for money.</p>
+          </div>
+          <div className="feature-block">
+            <div className="icon-container"><FaTruck /></div>
+            <h3>Fast Service</h3>
+            <p>Quick checkout and fast delivery options tailored to your convenience.</p>
+          </div>
+          <div className="feature-block">
+            <div className="icon-container"><FaRegHandshake /></div>
             <h3>Customer Support</h3>
-            <p>We're Here to Help</p>
+            <p>Dedicated staff ready to assist you with a friendly smile at all times.</p>
           </div>
         </div>
-      </div>
+      </section>
 
     </div>
   );
